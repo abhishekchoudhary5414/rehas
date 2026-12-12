@@ -274,7 +274,7 @@ export default function Navbar() {
             </nav>
 
             {/* WhatsApp Fixed Button */}
-            <a
+            {/* <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -284,7 +284,7 @@ export default function Navbar() {
                 onClick={trackWhatsAppClick}
             >
                 <WhatsAppIcon className={styles.whatsappIcon} />
-            </a>
+            </a> */}
         </>
     );
 }
