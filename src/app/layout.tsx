@@ -14,7 +14,6 @@ import { AuthProvider } from "@/context/AuthContext";
 import { organizationSchema } from "@/lib/seoConfig";
 
 import Footer from '@/components/footer/footer';
-import DomainExpiredOverlay from '@/components/domainExpiredOverlay/DomainExpiredOverlay';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -95,7 +94,14 @@ export default function RootLayout({
         <SchemaComponent schema={organizationSchema} />
       </head>
       <body>
-        <DomainExpiredOverlay />
+        <AuthProvider>
+          <CheckoutProvider>
+            <DeferredLayout />
+            <NavbarWrapper />
+            {children}
+            <Footer />
+          </CheckoutProvider>
+        </AuthProvider>
       </body>
     </html>
   );
